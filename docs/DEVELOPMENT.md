@@ -33,8 +33,8 @@ There are two ways to see the current state of the plugin at any time.
 **Option B: Run from source (developers)**
 1. Install Node.js (LTS) and pnpm.
 2. `pnpm install --frozen-lockfile`
-3. `pnpm dev` builds the extension and rebuilds on every change.
-4. Load the output folder through **Load unpacked** as above. Chrome reloads the extension after each rebuild.
+3. `pnpm dev` opens the design lab at `http://localhost:5173`. It is a sample lecture page with the Access toolbar. The page rebuilds when the source changes.
+4. `pnpm build` writes the extension to `dist/`. Load that folder with **Load unpacked**. Click the extension icon on a normal web page to inject the same toolbar. Chrome cannot run it on `chrome://` pages; the icon then shows an exclamation mark.
 
 ## 4. Continuous integration and delivery
 

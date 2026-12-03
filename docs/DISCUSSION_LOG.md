@@ -25,6 +25,17 @@ This log records every decision that changes what we build or how the code works
 
 ## Entries
 
+### DL-004 · React design lab for Company A’s visual tools
+- **Date:** 2026-12-03
+- **Status:** Proposed
+- **Raised by:** Company A design session
+- **Agreed with:** Pending. Company B’s draft (D3) still says Preact or Web Components for the shared toolbar.
+- **Context:** The repository had the backlog and the shared-contract notes, but no interface to design against. The team asked for a React accessibility plugin for visually impaired support.
+- **Decision:** Build the Company A toolbar in React, inside a shadow root, and keep page changes and preference keys free of React. Our settings use the shared `iic.prefs` object under `a.text-size`, `a.contrast`, `a.focus`, `a.images`, `a.lens` and `a.tts`. Saving must preserve other modules such as `b.*`. If the joint toolbar stays Preact, these same keys are what it renders. Font family and text spacing stay with Company B.
+- **Code change:** Design lab (`pnpm dev`) and a Manifest V3 extension build (`pnpm build`) with text and page size, contrast, focus outline, text lens, image-description notes, read aloud, presets and reset.
+- **Security and privacy impact:** No new permissions beyond `storage`, `activeTab` and `scripting`. No host wildcard. Preferences stay in `chrome.storage.local` in the extension, or in `localStorage` only inside the design lab. No page content is sent off the device. Image tools report missing descriptions; they do not invent them.
+- **Pull request:** —
+
 ### DL-003 · Project timeline shortened to close on 9 December 2026
 - **Date:** 2026-11-25
 - **Status:** Accepted
