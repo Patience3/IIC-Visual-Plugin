@@ -36,11 +36,46 @@ The plugin does **not** claim to make every website accessible. Where a barrier 
 
 ## Tech stack (proposed, pending agreement with the other team)
 
-Chrome Manifest V3, TypeScript (strict), Vite, Preact toolbar in Shadow DOM, `chrome.storage.local` for preferences, Web Speech API for text-to-speech, Vitest + Playwright + axe-core for tests, manual NVDA testing.
+Chrome Manifest V3, TypeScript (strict), Vite, React toolbar in a Shadow DOM, `chrome.storage.local` for preferences, Web Speech API for text-to-speech, Vitest for unit tests. Playwright, axe-core and manual NVDA testing are still to be added. The React toolbar is our design of the shared controls. Page changes and the `a.*` preference keys stay independent of React so they can sit in the joint `apiVersion: 1` extension.
+
+## Design lab
+
+Company A’s toolbar is a React panel in a shadow root. It sits on a sample lecture so the team can try the visual tools before they are wired into the shared extension.
+
+| Control | What it does |
+|---|---|
+| Text and page size | Zooms the page from 100% to 200%. The toolbar stays the same size. |
+| Contrast | Default, high contrast, dark, or inverted. |
+| Stronger focus outline | Makes keyboard focus easier to see. |
+| Text lens | Enlarges the paragraph under the pointer or keyboard focus. |
+| Image descriptions | Lists each image. A missing description is reported to the lecturer. The plugin does not invent one. |
+| Read aloud | Speaks the selection, or the main lecture, with rate, voice, and sentence highlight. |
+| Larger and clearer / Dark and clear | Presets. Speaking rate is left as the student set it. |
+| Reset all | Restores the page and clears the saved settings. |
+
+Open the panel with the **Access** button or **Alt+Shift+A**. Preferences stay in this browser. Font family and text spacing belong to Company B.
+
+Settings are stored in the shared `iic.prefs` object under `a.text-size`, `a.contrast`, `a.focus`, `a.images`, `a.lens`, and `a.tts`. Saving leaves Company B’s module keys in place.
 
 ## Getting started
 
-See the [Development Guide](docs/DEVELOPMENT.md) to load the latest preview build into Chrome or to run the plugin from source. The code scaffold is added in Sprint 1.
+Requirements: Node.js LTS and pnpm.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open `http://localhost:5173`. That is the design lab: a sample lecture with the Access toolbar.
+
+```bash
+pnpm test
+pnpm build
+```
+
+`pnpm build` writes the Chrome extension to `dist/`. In Chrome, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select `dist`. Click the extension icon on a normal web page to inject the same toolbar. It cannot run on `chrome://` pages.
+
+More detail is in the [Development Guide](docs/DEVELOPMENT.md).
 
 ## Security
 

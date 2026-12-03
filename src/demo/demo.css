@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  background: #f3ecdf;
+  color: #221c16;
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  width: min(68ch, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 96px;
+}
+
+.eyebrow,
+.course,
+footer {
+  font-family: system-ui, sans-serif;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #6b4b2a;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.course {
+  margin: 8px 0 0;
+  color: #5c5348;
+}
+
+main h1 {
+  margin: 28px 0 12px;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.12;
+  font-weight: 650;
+}
+
+main h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+main p,
+main li {
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+main a {
+  color: #1d4e3a;
+}
+
+figure {
+  margin: 1.5rem 0;
+}
+
+.frame {
+  display: block;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.ornament {
+  width: 120px;
+  margin: 8px auto 0;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: #5c5348;
+  font-family: system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+textarea {
+  min-height: 7rem;
+  padding: 12px;
+  border: 1px solid #6b4b2a;
+  border-radius: 10px;
+  background: #fffaf3;
+  color: inherit;
+  font: 1.05rem/1.5 Georgia, serif;
+}
+
+button {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #2f5d50;
+  color: #fffaf3;
+  font: 700 16px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.confirmation {
+  font-family: system-ui, sans-serif;
+}
+
+footer {
+  margin-top: 48px;
+  color: #5c5348;
+  font-size: 0.9rem;
+}
+
+:focus-visible {
+  outline: 2px solid #6b4b2a;
+  outline-offset: 3px;
+}

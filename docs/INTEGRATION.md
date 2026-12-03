@@ -8,7 +8,7 @@ Both teams ship **one** Chrome extension, with **one** toolbar and **one** prefe
 |---|---|---|---|
 | D1 | Target browser | Chrome stable, Edge best effort | Accept |
 | D2 | Repository | One monorepo, folders per team | Accept if the lecturer confirms this counts as our repository. This repo then holds our backlog, Scrum evidence and docs |
-| D3 | Language and UI | TypeScript strict, Preact in Shadow DOM | Accept Preact (not Web Components) |
+| D3 | Language and UI | TypeScript strict, Preact in Shadow DOM | Design lab uses React in a shadow root (DL-004), pending joint agreement. Page effects and `a.*` preference keys do not depend on React, so a shared Preact toolbar can still render them. |
 | D4 | Module contract | `apiVersion: 1` as written | Accept, ask for a "currently reading" event so their guided reading can follow our text-to-speech |
 | D5 | Preferences | One versioned object in `chrome.storage.local` | Accept |
 | D6 | Style tokens | Font family owned by them | **Decide as a team.** Suggest accept: they own font family and spacing, we own size, colour and contrast |
