@@ -40,10 +40,10 @@ test('keeps the current paragraph visible when entering and leaving Reading Mode
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto(DEMO);
-  const launcher = page.getByRole('button', { name: 'Reading tools', exact: true });
+  const launcher = page.getByRole('button', { name: 'Access', exact: true });
   await expect(launcher).toBeVisible({ timeout: 1_000 });
   await launcher.click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  const panel = page.getByRole('region', { name: 'Classroom access' });
 
   // Scroll paragraph 12 to the top of the viewport before entering Reading Mode.
   const originalP12 = page.locator('#p12');
@@ -85,8 +85,8 @@ test('reading mode can scroll on a site that locks page scrolling (LinkedIn-styl
   await page.goto(DEMO);
   // Lock the page the way app-shell sites do: html/body never scroll, an inner box does.
   await page.addStyleTag({ content: 'html, body { overflow: hidden; height: 100%; }' });
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await panel.getByRole('button', { name: 'Reading mode' }).evaluate((el: HTMLButtonElement) => el.click());
   await expect(page.locator('[data-iic-reading-view]')).toHaveCount(1);
 

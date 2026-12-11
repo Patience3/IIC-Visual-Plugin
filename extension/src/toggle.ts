@@ -22,7 +22,7 @@ export interface ToggleApi {
 
 export type ToggleResult = 'toggled' | 'loaded' | 'unavailable';
 
-export const UNAVAILABLE_TITLE = "Reading tools can't run on this page";
+export const UNAVAILABLE_TITLE = "Classroom access can't run on this page";
 
 export async function toggleInTab(api: ToggleApi, tabId: number): Promise<ToggleResult> {
   try {

@@ -11,17 +11,18 @@ const DEMO_MATCHES = ['http://localhost:4173/*', 'http://127.0.0.1:4173/*'];
 
 export default defineManifest({
   manifest_version: 3,
-  name: 'IIC Reading Tools (development build)',
-  description: 'Reading and focus support for learning pages. Development build of the Company B core.',
+  name: 'IIC Classroom Access (development build)',
+  description:
+    'Shared accessibility tools for learning pages: reading, focus, text size, contrast and read aloud.',
   version: '0.1.0',
   minimum_chrome_version: '120',
   permissions: ['storage', 'activeTab', 'scripting'],
   background: { service_worker: 'src/background.ts', type: 'module' },
-  action: { default_title: 'Open reading tools' },
+  action: { default_title: 'Open classroom access' },
   commands: {
     'toggle-toolbar': {
       suggested_key: { default: 'Alt+Shift+A' },
-      description: 'Open or close the reading tools',
+      description: 'Open or close classroom access',
     },
   },
   content_scripts: [{ matches: DEMO_MATCHES, js: ['src/content.ts'], run_at: 'document_idle' }],

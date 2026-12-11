@@ -1,4 +1,5 @@
 import type { IicModule } from '@iic/core';
+import { contrast, focusOutline, imageNotes, textLens, textSize, tts } from '@iic/a-visual';
 import {
   alerts,
   chunking,
@@ -17,6 +18,12 @@ import {
  * To add one: import it here, then put it in this list.
  */
 export const MODULES: IicModule[] = [
+  textSize,
+  contrast,
+  focusOutline,
+  imageNotes,
+  textLens,
+  tts,
   readingMode,
   chunking,
   focusModes,

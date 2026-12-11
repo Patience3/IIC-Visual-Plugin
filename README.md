@@ -21,7 +21,7 @@ Load the extension in Chrome (version 120+):
 
 | Command | Purpose |
 |---|---|
-| `pnpm typecheck` | Strict TypeScript check across `@iic/core`, `@iic/b-cognitive`, and `@iic/extension` |
+| `pnpm typecheck` | Strict TypeScript check across `@iic/core`, `@iic/a-visual`, `@iic/b-cognitive`, and `@iic/extension` |
 | `pnpm test` | Vitest unit and component tests |
 | `pnpm build` | Production MV3 extension build (`dist/`) |
 | `pnpm test:e2e` | Builds `dist/` and runs Playwright installed-extension tests in Chromium |
@@ -29,6 +29,13 @@ Load the extension in Chrome (version 120+):
 ## How the pieces fit together
 
 - **`packages/core` (`@iic/core`)** — The shared foundation: versioned module contract (`apiVersion: 1`), `ModuleRegistry` (lifecycle + failure isolation), `PrefsStore` (`chrome.storage.local` under `iic.prefs`), `StyleService` (company token ownership + `@layer iic`), `preservePlace` (reading position preservation), and `SharedToolbar` (Shadow DOM UI).
+- **`modules/a-visual` (`@iic/a-visual`)** — Company A's visual modules, registered through the same contract. They do not ship a second toolbar:
+  - Text and page size (`a.text-size`)
+  - Contrast (`a.contrast`)
+  - Stronger focus outline (`a.focus`)
+  - Image descriptions (`a.images`) — reports missing alternative text, does not invent it
+  - Text lens (`a.lens`)
+  - Read aloud (`a.tts`)
 - **`modules/b-cognitive` (`@iic/b-cognitive`)** — Ten independent cognitive and light-hearing feature modules registered through the contract:
   - Reading Mode (`b.reading-mode`) — Readability extraction on a clone + DOMPurify sanitization
   - Content Chunking / Sections (`b.chunking`)
@@ -68,7 +75,7 @@ Load the extension in Chrome (version 120+):
 
 ## Known limitations & current integration status
 
-- **Company A integration (`#10`, `#24`):** ADR 0001 remains **Proposed** and no Company A visual module (`modules/a-visual`) has been merged into this repository. The shared contract, registry, and token ownership rules are implemented and unit-tested against stubs, ready for Company A integration.
+- **Company A integration (`#10`, `#24`):** The visual modules live in `modules/a-visual` and register through the shared toolbar and `iic.prefs`. ADR 0001 remains **Proposed** until Company A records acceptance on #10. Font family stays with Company B. Function presets are still a design spec only. See [docs/integration/a-visual.md](docs/integration/a-visual.md).
 - **Unimplemented / deferred scope:** Function presets (`#20`) have a design spec only (`docs/design/presets.md`); styled captions/transcripts (`#35`/`#36`) and optional AI simplification (`#33`) are Should work not shipped; preference export/import (`#21`, Could) is dropped.
 - **Browser & page limits:** Targets desktop Chromium (Chrome 120+). Does not run on `chrome://` pages, the Chrome Web Store, or Chrome's built-in PDF viewer (shows a clear unavailable message on the action icon). Cross-origin iframes (e.g. embedded YouTube players) are not accessible under least-privilege permissions.
 

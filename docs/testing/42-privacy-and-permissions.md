@@ -48,5 +48,5 @@ Inspecting the built `dist/manifest.json` reveals a build-tool-generated entry:
 ## 4. Service & Restricted-Page Failure Handling
 
 - **Module failure isolation (AC-E3.2):** `ModuleRegistry` wraps `init`, `apply`, `onAction`, and `teardown` in `try/catch`. A failing module is marked `failed`, its styles/tokens are cleaned up, a plain-language notice (`"This feature couldn't run on this page."`) is shown with no stack trace, and all other modules keep running.
-- **Restricted pages (`chrome://`, Chrome Web Store, PDF viewer):** `toggleInTab` catches injection failure, sets badge `–`, and updates action tooltip to `"Reading tools can't run on this page"`.
+- **Restricted pages (`chrome://`, Chrome Web Store, PDF viewer):** `toggleInTab` catches injection failure, sets badge `–`, and updates action tooltip to `"Classroom access can't run on this page"`.
 - **Service worker suspension:** `extension/src/background.ts` holds no durable global state; all preferences live in `chrome.storage.local`.

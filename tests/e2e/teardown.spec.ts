@@ -63,7 +63,7 @@ test('Turn off on this site restores the DOM snapshot and stays off after reload
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto(DEMO);
-  const launcher = page.getByRole('button', { name: 'Reading tools', exact: true });
+  const launcher = page.getByRole('button', { name: 'Access', exact: true });
   await expect(launcher).toBeVisible({ timeout: 1_000 });
 
   // Capture baseline before enabling any feature.
@@ -72,7 +72,7 @@ test('Turn off on this site restores the DOM snapshot and stays off after reload
 
   // Open toolbar and activate multiple DOM/style-modifying features.
   await launcher.click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await expect(panel).toBeVisible();
 
   await panel.getByRole('button', { name: 'Reading mode' }).click();

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>See and hear the lecture · Introduction to Research Methods (demo)</title>
+  <style>
+    body { margin: 0; font: 16px/1.4 Georgia, serif; color: #222; background: #fafafa; }
+    header.site { background: #1f3b5c; color: #fff; padding: 12px 24px; }
+    header.site a { color: #fff; }
+    main { max-width: 780px; margin: 0 auto; padding: 24px; }
+    figure { margin: 16px 0; background: #fff; border: 1px solid #d7dce2; padding: 12px; }
+    figcaption { font-size: 0.9rem; color: #444; margin-top: 8px; }
+    #contrast-sample { background: #e7f56a; color: #d4e85a; padding: 12px; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <strong>Demo LMS</strong> · <a href="/course.html">Course home</a> · <a href="/">Week 3 reading</a> · <a href="/visual.html" aria-current="page">See the lecture</a>
+  </header>
+  <main id="content">
+    <h1>See and hear the lecture</h1>
+    <p>Synthetic fixtures for text size, contrast, image descriptions and read aloud. The plugin does not invent a description for a picture that has none.</p>
+    <p id="contrast-sample">This sentence is hard to read because the text and the background are almost the same colour. High contrast or dark mode should separate them. The blue site banner above is not part of the reading.</p>
+    <p>The room is shared. The tools are optional. Select this paragraph, or leave it, and use Read aloud.</p>
+
+    <figure>
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='140' viewBox='0 0 520 140'%3E%3Crect width='520' height='140' fill='%23f8fafc' stroke='%23cbd5e1'/%3E%3Ctext x='260' y='78' font-family='sans-serif' font-size='16' text-anchor='middle'%3ECourtyard%3C/text%3E%3C/svg%3E"
+        alt="A simple drawing of the Ashesi courtyard used as a labelled example, not a photograph of a real class."
+        width="520"
+        height="140"
+      >
+      <figcaption>Figure 1. A described image. The alternative text already says what it is.</figcaption>
+    </figure>
+
+    <figure>
+      <img
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='24' viewBox='0 0 520 24'%3E%3Crect width='520' height='24' fill='%23e7e5e4'/%3E%3C/svg%3E"
+        alt=""
+        role="presentation"
+        width="520"
+        height="24"
+      >
+    </figure>
+
+    <figure>
+      <img
+        id="missing-alt"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='140' viewBox='0 0 520 140'%3E%3Crect width='520' height='140' fill='%23fff7ed' stroke='%23fdba74'/%3E%3Ctext x='260' y='78' font-family='sans-serif' font-size='16' text-anchor='middle'%3ENo alt%3C/text%3E%3C/svg%3E"
+        width="520"
+        height="140"
+      >
+      <figcaption>Figure 2. A caption is visible, but this image has no alternative text.</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

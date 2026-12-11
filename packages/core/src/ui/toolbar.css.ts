@@ -57,9 +57,9 @@ export const TOOLBAR_CSS = `
 
 /* A ring that shows on any page colour: white gap, then a thick focus-blue outline. */
 .iic-root .iic-launcher:focus-visible {
-  outline: 4px solid var(--iic-ui-focus);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 3px #ffffff, 0 4px 14px rgba(0, 0, 0, 0.22);
+  outline: 3px solid #1c1917;
+  outline-offset: 6px;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px var(--iic-ui-focus), 0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
 .iic-launcher[data-dock="left"] {
@@ -73,8 +73,8 @@ export const TOOLBAR_CSS = `
   right: 0;
   bottom: 0;
   z-index: 2147483647;
-  width: 360px;
-  max-width: 100vw;
+  width: min(360px, 100%);
+  max-width: 100%;
   background: var(--iic-ui-bg);
   color: var(--iic-ui-fg);
   border-left: 1px solid var(--iic-ui-line);
@@ -94,7 +94,10 @@ export const TOOLBAR_CSS = `
 @media (max-width: 639px) {
   .iic-panel,
   .iic-panel[data-dock="left"] {
-    width: 100vw;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
     border-left: 0;
     border-right: 0;
   }

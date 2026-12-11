@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 4173 --strictPort"
+    "dev": "vite --port 4173 --strictPort --host 127.0.0.1"
   },
   "devDependencies": {
     "vite": "8.3.8"

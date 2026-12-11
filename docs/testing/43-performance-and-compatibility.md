@@ -38,4 +38,4 @@ With all 10 feature modules registered (`readingMode`, `chunking`, `focusModes`,
 | Chrome Stable desktop (`>= 120`, `minimum_chrome_version: "120"`) | Manual check required on demo laptop | Pending manual smoke test | Load unpacked from `dist/` and verify `Alt+Shift+A` shortcut manually (Playwright cannot trigger browser-level `chrome.commands`) |
 | Microsoft Edge desktop (Chromium) | Best-effort, not tested | Not tested | Same MV3 APIs expected to work; no claim made without test evidence |
 | Mobile browsers / Firefox / Safari | Out of scope | Unsupported | Brief specifies one Chromium desktop browser |
-| Chrome built-in PDF viewer & `chrome://` pages | Verified via unit test (`extension/test/toggle.test.ts`) | Unsupported with clear message | Service worker marks action badge `–` and title `"Reading tools can't run on this page"` |
+| Chrome built-in PDF viewer & `chrome://` pages | Verified via unit test (`extension/test/toggle.test.ts`) | Unsupported with clear message | Service worker marks action badge `–` and title `"Classroom access can't run on this page"` |

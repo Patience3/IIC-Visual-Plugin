@@ -59,18 +59,18 @@ test('install → open toolbar → change setting → save → restart → reset
   // 1. Installed extension shows its launcher on the demo page (AC-E1.1).
   let context = await launch();
   let { page, errors } = await openDemo(context);
-  const launcher = page.getByRole('button', { name: 'Reading tools', exact: true });
+  const launcher = page.getByRole('button', { name: 'Access', exact: true });
   await expect(launcher).toBeVisible({ timeout: 1_000 });
   expect(await lineHeight(page)).toBe(BASE_LINE_HEIGHT);
 
   // 2. Open the toolbar; focus moves into it and page is pushed aside.
   await launcher.click();
   // The launcher steps aside while the panel is open so it never covers the panel.
-  await expect(page.getByRole('region', { name: 'Reading tools' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Classroom access' })).toBeVisible();
   await expect(launcher).toBeHidden();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await expect(panel).toBeVisible();
-  await expect(panel.getByRole('button', { name: 'Close reading tools' })).toBeFocused();
+  await expect(panel.getByRole('button', { name: 'Close classroom access' })).toBeFocused();
   await expect.poll(() => page.evaluate(() => document.documentElement.style.marginRight)).toBe('360px');
 
   // 3. Change settings with mouse and keyboard; the page updates.
@@ -110,8 +110,8 @@ test('install → open toolbar → change setting → save → restart → reset
   await expect.poll(() => lineHeight(page)).toBe('32px');
 
   // 6. Reset all, confirmed inside the toolbar rather than with confirm() (AC-E2.2).
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel2 = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel2 = page.getByRole('region', { name: 'Classroom access' });
   await panel2.getByRole('button', { name: 'Reset all settings' }).click();
   const cancel = panel2.getByRole('button', { name: 'Cancel' });
   await expect(cancel).toBeFocused();
@@ -134,8 +134,8 @@ test('install → open toolbar → change setting → save → restart → reset
 test('keeps the current paragraph when spacing changes and when it is reset', async () => {
   const context = await launch();
   const { page } = await openDemo(context);
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await openMoreSettings(panel);
   const paragraph = page.locator('#p12');
   await paragraph.evaluate((el) => {
@@ -159,8 +159,8 @@ test('keeps the current paragraph when spacing changes and when it is reset', as
 test('reset this feature turns spacing off and announces it', async () => {
   const context = await launch();
   const { page, errors } = await openDemo(context);
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await openMoreSettings(panel);
   const toggle = panel.getByRole('button', { name: 'Text spacing' });
   await toggle.click();
@@ -179,12 +179,12 @@ test('reset this feature turns spacing off and announces it', async () => {
 test('typing in a page field is never intercepted by the toolbar', async () => {
   const context = await launch();
   const { page } = await openDemo(context);
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
   await page.locator('#notes').click();
   await page.keyboard.type('Escape key test');
   await page.keyboard.press('Escape');
   await expect(page.locator('#notes')).toHaveValue('Escape key test');
   // Escape in the page field does not close the toolbar: only Escape inside it does.
-  await expect(page.getByRole('region', { name: 'Reading tools' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Classroom access' })).toBeVisible();
   await context.close();
 });

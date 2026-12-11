@@ -49,10 +49,10 @@ test('quiz answers are preserved and never submitted when reading tools run (#23
   await page.locator('input[name="q2"][value="versions"]').check();
   await page.locator('#q3-text').fill('How do first-year students use study rooms during finals?');
 
-  const launcher = page.getByRole('button', { name: 'Reading tools', exact: true });
+  const launcher = page.getByRole('button', { name: 'Access', exact: true });
   await expect(launcher).toBeVisible({ timeout: 1_000 });
   await launcher.click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await openMoreSettings(panel);
   await panel.getByRole('button', { name: 'Text spacing' }).click();
 
@@ -73,10 +73,10 @@ test('dynamic LMS discussion updates stay stable while tools are active (#23, #2
   page.on('pageerror', (e) => errors.push(e.message));
 
   await page.goto(`${BASE}/dynamic.html`);
-  const launcher = page.getByRole('button', { name: 'Reading tools', exact: true });
+  const launcher = page.getByRole('button', { name: 'Access', exact: true });
   await expect(launcher).toBeVisible({ timeout: 1_000 });
   await launcher.click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await openMoreSettings(panel);
   await panel.getByRole('button', { name: 'Text spacing' }).click();
 

@@ -2,7 +2,10 @@
 
 Company A has not yet formally accepted ADR 0001 (#10), so the contract remains marked **Proposed**. The shared Core services and UI/UX's real `SharedToolbar` (`packages/core/src/ui/toolbar.tsx`) are implemented and wired into `extension/src/content.ts`.
 
-Ten Company B modules are currently registered in `extension/src/modules.ts`:
+Company A modules in `extension/src/modules.ts` (`@iic/a-visual`):
+`textSize` (`a.text-size`), `contrast` (`a.contrast`), `focusOutline` (`a.focus`), `imageNotes` (`a.images`), `textLens` (`a.lens`), and `tts` (`a.tts`).
+
+Ten Company B modules are registered beside them:
 `readingMode`, `chunking`, `focusModes`, `textSpacing`, `motion`, `alerts`, `pageCheck`, `progress`, `steps`, and `readingRuler`.
 
 ## What modules use from `@iic/core`
@@ -36,7 +39,7 @@ Company A owned tokens (readable, not writable by owner `'B'`):
 
 ## Connecting a new module
 
-1. Export the module from `modules/b-cognitive/src/index.ts` (or a new workspace package depending on `@iic/core: "workspace:*"`).
+1. Export the module from `modules/a-visual/src/index.ts` or `modules/b-cognitive/src/index.ts` (or a new workspace package depending on `@iic/core: "workspace:*"`).
 2. Import and add it to `MODULES` in `extension/src/modules.ts`.
 3. Add unit tests (including `teardown()` and idempotent `apply()` checks) under `modules/b-cognitive/test/`.
 4. Run `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm test:e2e`.

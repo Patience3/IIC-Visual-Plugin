@@ -1,8 +1,8 @@
-# IIC Reading Tools: user and installation guide (#45)
+# IIC Classroom Access: user and installation guide (#45)
 
 For students, lecturers and testers using the extension in Chrome. Developer setup is in [dev.md](../dev.md); how the parts fit together is in [release-candidate.md](release-candidate.md).
 
-Reading Tools changes how a web page is *shown to you*: spacing, one section at a time, a ruler, less motion and so on. It never changes what the page *says*, never submits a form, and never sends anything off your computer. You do not need to have, or tell anyone about, a disability to use it. Use whatever helps.
+Classroom access changes how a web page is *shown and read to you*: text size, contrast, spacing, one section at a time, a ruler, less motion, read aloud and so on. It never changes what the page *says*, never submits a form, and never sends anything off your computer. You do not need to have, or tell anyone about, a disability to use it. Use whatever helps.
 
 ## 1. Install (Chrome 120 or newer, on a computer)
 
@@ -18,10 +18,10 @@ To update, unzip the new release over the old folder and press the reload arrow 
 
 | Where you are | How to open |
 |---|---|
-| The demo course site (`http://localhost:4173/`) | A round green **Aa** button is already in the bottom corner. Click it, or Tab to it and press Enter. |
+| The demo course site (`http://localhost:4173/`) | A round green **Aa** button labelled **Access** is already in the bottom corner. Click it, or Tab to it and press Enter. |
 | Any other website | Click the extension's icon in Chrome's toolbar, or press **Alt+Shift+A**. The tools run only on pages where you do this. |
 
-You can change the shortcut at `chrome://extensions/shortcuts`.
+You can change the shortcut at `chrome://extensions/shortcuts`. On Windows, Alt+Shift can also switch the keyboard language, so change the shortcut there if that happens.
 
 **Using the keyboard.** When the panel opens, focus moves to its **✕ Close** button. Tab and Shift+Tab move between controls. Enter or Space presses a button, and the Left and Right arrow keys move a slider. **Escape** closes the panel and puts you back where you were on the page. While you type in a box on the page, the tools never take your keys.
 
@@ -33,8 +33,8 @@ From top to bottom:
 
 1. **Your progress** appears at the top of the panel when **Show progress** is on. While the panel is closed, a thin bar runs across the top of the page instead.
 2. **Messages** appear just below. These include the result of **Check this page** and warnings such as "Reading mode couldn't find the main text on this page". Each has a **Dismiss** button.
-3. **Quick switches** (in a green frame) are the three most used tools: **Reading mode**, **Stop motion** and **Reading ruler**. Press one to turn it on or off.
-4. **More settings** holds every other feature, grouped as *Reading*, *Focus* and *Tools*. A feature's sliders and menus appear only once you turn it on. Each feature has a **Reset this feature** button.
+3. **Quick controls** are **Reading mode**, **Reading ruler** and **Contrast**. Press a switch to turn it on or off, or choose a contrast mode from the menu.
+4. **More settings** holds every other feature, grouped as *Reading*, *Focus*, *See*, *Hear* and *Tools*. A feature's sliders and menus appear only once you turn its main switch on. Each feature has a **Reset this feature** button. Contrast stays in the quick controls, not again under See.
 5. **At the bottom:**
    - **Dock toolbar Left / Right** chooses which side of the screen the panel sits on. On a wide screen, the page moves aside instead of being covered.
    - **Reset all settings** asks you first, then turns everything off.
@@ -47,15 +47,21 @@ Your choices are saved on this computer and come back the next time you open the
 | Feature | What it does | How to use it |
 |---|---|---|
 | **Reading mode** | Shows only the main text in one calm column, keeping headings, lists, tables, links and image descriptions. | Quick switch. You stay at the paragraph you were reading when you turn it on and off. |
-| **Stop motion** | Pauses animations, moving images and videos that play by themselves, where the browser allows it. | Quick switch. |
+| **Stop motion** | Pauses animations, moving images and videos that play by themselves, where the browser allows it. | More settings → Focus. |
 | **Reading ruler** | Highlights the line you are reading. | Quick switch. It follows the mouse, or press the **Up / Down** arrow keys after clicking into the text. |
 | **Split into sections** | Shows one section of a long reading at a time. A form, video or note box shows with the section it belongs to, and anything you typed is kept. | More settings → Focus. Move with **Previous / Next** in the progress area at the top of the panel. |
 | **Hide distractions** | Dims menus, sidebars and banners so the reading stands out. Nothing is removed. | More settings → Focus. |
 | **Spotlight** | Dims everything except the paragraph you are on. | More settings → Focus. Move with the **Up / Down** arrow keys. If the reading ruler is also on, the arrows move the ruler instead. |
 | **Text spacing** | More space between lines, letters, words and paragraphs, a shorter line width, and a clearer font if you want one. | More settings → Reading. Turn it on, then use the sliders. It changes reading text and form labels, not buttons or menus, so a page that is mostly buttons (a sign-in page, say) changes little, and the tools tell you so. |
+| **Text and page size** | Makes the reading larger, from the page's own size up to twice as large. The control shows 1× to 2×. | More settings → See. The toolbar stays the same size. |
+| **Contrast** | Default, high contrast (black on white), dark (light on black), or inverted colours. Photos are put back when colours are inverted. | Quick control. It changes the reading, not the site banner, and not the toolbar itself. |
+| **Stronger focus outline** | A thicker outline on whatever you have reached with the keyboard. | More settings → See. |
+| **Text lens** | Shows the paragraph under the pointer, or the one with keyboard focus, in larger type. | More settings → See. |
+| **Image descriptions** | Outlines images and shows the description the page already has. A missing description is reported. The tools do not invent one. | More settings → See. **Show next image that needs a description** moves to the next one. |
+| **Read aloud** | Speaks selected text, or the main reading if nothing is selected. You can pause, stop, change the rate, and highlight the sentence being read. | More settings → Reading. The voice list is this device's voices, and only if the browser had already listed them when the page loaded. |
 | **Show progress** | How far through the reading you are, and roughly how long is left. | More settings → Tools. Set **Reading speed** to your own pace. The time is an estimate, not a judgement of how fast anyone *should* read. |
 | **Show steps as a checklist** | Turns numbered or "first… then… finally" instructions into a checklist you can tick off. It never invents or rewrites a step. | More settings → Tools. |
-| **Show sound alerts** | Shows a visible message when the page starts playing sound, and marks videos that have no captions. | More settings → Tools. |
+| **Show sound alerts** | Shows a visible message when the page starts playing sound, and marks videos that have no captions. | More settings → Hear. |
 | **Check this page** | For lecturers and course authors: lists barriers on the page that only its author can fix, such as a video with no captions, sound that plays by itself, a time limit, instructions written as one long paragraph, or lines that look like headings but aren't marked as headings. | More settings → Tools → **Check this page**. The result appears under the progress area, near the top of the panel. It reads the page only and changes nothing. |
 
 ## 5. Undo anything
@@ -74,14 +80,15 @@ Your choices are saved on this computer and come back the next time you open the
 ## 7. What it can't do
 
 - **It can't fix the page itself.** If a video has no captions, a picture has no description or a quiz has a timer, the tools can point it out (**Check this page**) but cannot invent the missing content. The page's author has to fix it.
-- **It can't run everywhere.** Chrome blocks extensions on `chrome://` pages, the Chrome Web Store and its PDF viewer. You'll see "Reading tools can't run on this page".
+- **It can't run everywhere.** Chrome blocks extensions on `chrome://` pages, the Chrome Web Store and its PDF viewer. You'll see "Classroom access can't run on this page".
 - **Some sites don't cooperate fully:**
   - Reading mode looks for one main article, so it works best on readings and course pages, not on feeds or web apps.
   - Videos embedded from another site (for example YouTube) can't be inspected.
   - Moving images from other websites can't always be paused.
 - **No captions or transcripts.** The tools flag missing captions but do not create them.
+- **Text size and contrast change the reading, not every part of the page.** The site banner and the toolbar keep their own colours. In reading mode, larger text uses the reading view's type size rather than zooming that view a second time.
+- **Read aloud** uses the browser's own speech. If the browser has not listed any voices yet, only "Device default" is offered.
 - **Desktop Chrome only.** Not tested in other browsers or on phones.
-- **This build has Company B's reading tools only.** Text size, contrast and screen-reading features come from Company A's module, which is not in this build yet.
 
 ## 8. Something went wrong?
 

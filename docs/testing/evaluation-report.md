@@ -208,3 +208,17 @@ The lecturer story ("understand barriers in my materials") is met by **Check thi
 4. Add an axe-core scan of the toolbar to CI.
 5. Build presets (#20), then styled captions and transcripts (#35, #36).
 6. Integrate Company A's module through the shared contract (#10, #24).
+
+## 10. Company A visual checks on the integrated build
+
+A hand review of the Company A design lab (`http://localhost:5173/`) does not describe this extension. The checks below are against the integrated build: `pnpm build`, load `dist/`, and the demo at `http://127.0.0.1:4173/`. Method: source inspection of the toolbar, text lens, focus outline, image notes and read-aloud controls, then the fixes in this change. A spoken screen-reader pass is still outstanding.
+
+| Lab finding | Integrated build | Action |
+|---|---|---|
+| Stop drops keyboard focus | Stop is an ordinary button. It is not disabled when speech ends, so focus stays on it. | No code change |
+| Text lens ignores the keyboard, cannot be dismissed, and chatters | Focus already moved the lens. Escape now hides it. Hovering between paragraphs no longer joins them. The box is not a live region. | Fixed in `modules/a-visual` |
+| Panel overflows at 320 px (`100vw`) | Below 640 px the panel is `width: 100%` and pinned to both edges. Wider screens use `min(360px, 100%)`. | Fixed in the toolbar stylesheet |
+| Stronger focus outline is thin and low contrast | Page outline is 4 px `#1a56db` with a white halo. It still does not restyle the toolbar shadow tree. | Fixed for the page |
+| Launcher focus ring is faint | Launcher focus uses a dark `#1c1917` ring outside the blue one. | Fixed in the toolbar stylesheet |
+| Image notes are hidden from assistive technology | The overlay stays visual. Turning notes on announces how many images need an author description. | Fixed in `modules/a-visual` |
+| Reflection "Saved" and one-click presets | Not in this extension. | Out of scope |

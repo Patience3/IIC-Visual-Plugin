@@ -32,8 +32,8 @@ test('Check this page names the planted barriers and changes nothing', async () 
   await page.goto(PAGE);
   const before = await page.locator('main').innerHTML();
 
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await panel.getByRole('button', { name: 'More settings' }).click();
   const check = panel.getByRole('button', { name: 'Check this page' });
   await check.focus();

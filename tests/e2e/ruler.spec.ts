@@ -43,8 +43,8 @@ test('the reading ruler follows lines with the arrow keys and leaves the page us
   const before = await page.locator('main').innerHTML();
 
   // Quick switch in the first view of the toolbar, as in the #12 wireframe.
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   const toggle = panel.getByRole('button', { name: 'Reading ruler' }).first();
   await toggle.click();
   await expect(band(page)).toBeVisible();
@@ -71,7 +71,7 @@ test('the reading ruler follows lines with the arrow keys and leaves the page us
   await expect(page.locator('#notes')).toHaveValue('typed with the ruler on');
 
   // Turning it off leaves the page exactly as it was.
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
   await panel.getByRole('button', { name: 'Reading ruler' }).first().click();
   await expect(band(page)).toHaveCount(0);
   await expect(page.locator('style[data-iic-style*="b.reading-ruler"]')).toHaveCount(0);

@@ -49,8 +49,8 @@ test('moving through sections updates the progress bar and reading time', async 
   const context = await launch();
   const { page, errors } = await openLongReading(context);
 
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel = page.getByRole('region', { name: 'Classroom access' });
   await panel.getByRole('button', { name: 'More settings' }).click();
 
   const sections = panel.getByRole('button', { name: 'Split into sections' });
@@ -95,8 +95,8 @@ test('moving through sections updates the progress bar and reading time', async 
 
   // Both settings and the chosen speed survive a reload through the shared preference store.
   await page.reload();
-  await page.getByRole('button', { name: 'Reading tools', exact: true }).click();
-  const panel2 = page.getByRole('region', { name: 'Reading tools' });
+  await page.getByRole('button', { name: 'Access', exact: true }).click();
+  const panel2 = page.getByRole('region', { name: 'Classroom access' });
   await panel2.getByRole('button', { name: 'More settings' }).click();
   const showProgress2 = panel2.getByRole('button', { name: 'Show progress' });
   const sections2 = panel2.getByRole('button', { name: 'Split into sections' });

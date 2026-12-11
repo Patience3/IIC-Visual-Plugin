@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { API_VERSION, defineModule, type IicModule } from '../src/contract';
 import { HOST_ID, SharedToolbar, type ToolbarActions } from '../src/ui/toolbar';
+import { TOOLBAR_CSS } from '../src/ui/toolbar.css';
 
 function makeActions(overrides: Partial<ToolbarActions> = {}): ToolbarActions {
   return {
@@ -28,6 +29,13 @@ function makeTestModule(partial: Partial<IicModule> & Pick<IicModule, 'id' | 'ti
 const flush = () => new Promise<void>((r) => setTimeout(r, 30));
 
 describe('SharedToolbar (#14)', () => {
+  it('keeps the panel inside a 320px viewport and gives the launcher a dark focus ring', () => {
+    expect(TOOLBAR_CSS).toContain('width: min(360px, 100%)');
+    expect(TOOLBAR_CSS).toContain('width: 100%');
+    expect(TOOLBAR_CSS).not.toContain('width: 100vw');
+    expect(TOOLBAR_CSS).toContain('outline: 3px solid #1c1917');
+  });
+
   const cleanups: (() => void)[] = [];
 
   afterEach(() => {
@@ -50,7 +58,7 @@ describe('SharedToolbar (#14)', () => {
 
     toolbar.open();
     expect(toolbar.isOpen).toBe(true);
-    const closeBtn = host?.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-label="Close reading tools"]');
+    const closeBtn = host?.shadowRoot?.querySelector<HTMLButtonElement>('button[aria-label="Close classroom access"]');
     expect(host?.shadowRoot?.activeElement).toBe(closeBtn);
 
     toolbar.close();

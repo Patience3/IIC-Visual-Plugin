@@ -64,6 +64,7 @@ const QUICK_SWITCH_MODULES = new Set([
   'b.reading-mode',
   'b.stop-motion',
   'b.reading-ruler',
+  'a.contrast',
 ]);
 
 /**
@@ -351,11 +352,11 @@ function ToolbarView({ state, actions, onToggle, onClose, onDismiss, announce, n
           }}
         >
           <header class="iic-header">
-            <h2 id="iic-title">Reading tools</h2>
+            <h2 id="iic-title">Classroom access</h2>
             <button
               type="button"
               class="iic-close"
-              aria-label="Close reading tools"
+              aria-label="Close classroom access"
               data-autofocus
               onClick={onClose}
             >
@@ -443,15 +444,16 @@ function ToolbarView({ state, actions, onToggle, onClose, onDismiss, announce, n
             {quickSwitches.length > 0 && (
               <div class="iic-quick-section">
                 <p class="iic-section-title">Quick switches</p>
-                <p class="iic-section-hint">One tap to turn these on or off.</p>
+                <p class="iic-section-hint">The tools people reach for first.</p>
                 {quickSwitches.map((m) => {
                   const toggleControl = m.controls.find((c) => c.kind === 'toggle');
-                  if (!toggleControl) return null;
+                  const control = toggleControl ?? m.controls.find((c) => c.kind !== 'action');
+                  if (!control) return null;
                   return (
                     <Control
                       key={`quick-${m.id}`}
                       module={m}
-                      control={toggleControl}
+                      control={control}
                       settings={state.settings[m.id] ?? {}}
                       actions={actions}
                       announce={announce}
@@ -563,7 +565,7 @@ function ToolbarView({ state, actions, onToggle, onClose, onDismiss, announce, n
                       () => actions.disableSite!(),
                       undefined,
                       notify,
-                      'Could not turn off reading tools on this site. Try again.',
+                      'Could not turn off classroom access on this site. Try again.',
                     );
                   }}
                 >
@@ -593,8 +595,8 @@ function ToolbarView({ state, actions, onToggle, onClose, onDismiss, announce, n
         // Hidden while the panel is open so it never covers the panel's controls; the panel has
         // its own Close button and Escape, and focus comes back here when it closes.
         hidden={state.open}
-        title="Reading tools (Alt+Shift+A)"
-        aria-label="Reading tools"
+        title="Access (Alt+Shift+A)"
+        aria-label="Access"
         aria-expanded={state.open}
         aria-controls="iic-panel"
         onClick={onToggle}
@@ -912,7 +914,9 @@ function groupModules(modules: IicModule[]): [ModuleGroup, IicModule[]][] {
  * toggles (Focus aids has two) are always shown. Features with no toggle show everything.
  */
 export function visibleControls(m: IicModule, settings: ModuleSettings): ControlDescriptor[] {
-  const main = m.controls.find((c) => c.kind === 'toggle');
+  // Gate on the first control only, and only when it is a toggle.
+  // A later toggle (Read aloud's sentence highlight) must not hide the other controls.
+  const main = m.controls[0];
   if (!main || main.kind !== 'toggle' || settings[main.setting] === true) return m.controls;
   return m.controls.filter((c) => c.kind === 'toggle');
 }

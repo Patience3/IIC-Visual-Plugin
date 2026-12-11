@@ -190,7 +190,10 @@ export class ModuleRegistry {
         contentRoot: () => this.currentContentRoot(),
         headings: () => [...doc.querySelectorAll<HTMLHeadingElement>('h1, h2, h3, h4, h5, h6')],
         media: () => [...doc.querySelectorAll<HTMLMediaElement>('video, audio')],
-        images: () => [...doc.querySelectorAll<HTMLImageElement>('img')],
+        images: () =>
+          [...doc.querySelectorAll<HTMLImageElement>('img')].filter(
+            (img) => img.closest('#iic-toolbar-host') == null,
+          ),
       },
       notify: (message, kind = 'info') => this.hooks.notify(message, kind),
       log: {

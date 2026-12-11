@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { contrast, focusOutline, imageNotes, textLens, textSize, tts } from '@iic/a-visual';
 import { API_VERSION } from '@iic/core';
 import {
   alerts,
@@ -15,8 +16,14 @@ import {
 import { MODULES } from '../src/modules';
 
 describe('registered features', () => {
-  it('registers the real Company B features (the line spacing stand-in is retired: #28 replaced it)', () => {
+  it('registers Company A and Company B features in one toolbar', () => {
     expect(MODULES.map((module) => module.id)).toEqual([
+      textSize.id,
+      contrast.id,
+      focusOutline.id,
+      imageNotes.id,
+      textLens.id,
+      tts.id,
       readingMode.id,
       chunking.id,
       focusModes.id,
